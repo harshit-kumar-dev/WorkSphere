@@ -369,6 +369,7 @@ async function dataAgent(
           hasNoMusic: false,
           hasQuietZone: false,
           hasAncHeadsetRental: false,
+          priceTier: null,
           singleOriginBeans: false,
           specialtyEspresso: false,
           oatAlmondMilk: false,
@@ -423,6 +424,7 @@ async function dataAgent(
       hasNoMusic: true,
       hasQuietZone: true,
       hasAncHeadsetRental: true,
+      priceTier: null,
       singleOriginBeans: true,
       specialtyEspresso: true,
       oatAlmondMilk: true,
@@ -510,6 +512,7 @@ interface RawVenue {
   hasNoMusic: boolean;
   hasQuietZone: boolean;
   hasAncHeadsetRental: boolean;
+  priceTier: number | null;
 }
 
 async function enrichVenuesWithDBRatings(
@@ -538,6 +541,7 @@ async function enrichVenuesWithDBRatings(
         hasAncHeadsetRental: boolean;
         outletDensity: string | null;
         wifiSpeed: number | null;
+        priceTier: number | null;
       }
     >();
 
@@ -553,6 +557,7 @@ async function enrichVenuesWithDBRatings(
         hasAncHeadsetRental: dbV.hasAncHeadsetRental,
         outletDensity: dbV.outletDensity ?? null,
         wifiSpeed: dbV.wifiSpeed ?? null,
+        priceTier: dbV.priceTier ?? null,
       });
     }
 
@@ -575,6 +580,7 @@ async function enrichVenuesWithDBRatings(
         hasAncHeadsetRental: db.hasAncHeadsetRental,
         outletDensity: db.outletDensity ?? venue.outletDensity,
         wifiSpeed: db.wifiSpeed ?? venue.wifiSpeed,
+        priceTier: db.priceTier ?? venue.priceTier,
       };
     });
   } catch (err) {
@@ -712,6 +718,7 @@ async function actionAgent(
     hasOutlets: v.hasOutlets,
     noiseLevel: v.noiseLevel,
     score: v.score,
+    priceTier: v.priceTier,
   }));
 
   let center = { lat: 0, lng: 0 };

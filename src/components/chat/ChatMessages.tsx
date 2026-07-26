@@ -79,6 +79,7 @@ export interface Venue {
   outletLocations?: string[];
   openingHours?: string;
   isClaimed?: boolean;
+  priceTier?: number;
   ownerId?: string | null;
   hostMessage?: string | null;
 }

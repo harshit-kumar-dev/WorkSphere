@@ -98,6 +98,7 @@ export const venueRatingSchema = z.object({
   dogFriendly: z.boolean().optional().default(false),
   catsAllowed: z.boolean().optional().default(false),
   musicStyle: z.string().optional().nullable(),
+  priceTier: z.number().min(1).max(4).optional(),
 });
 
 // Conversation schemas

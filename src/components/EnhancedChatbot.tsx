@@ -662,6 +662,7 @@ export function EnhancedChatbot({
     waterBowlsProvided?: boolean;
     dogFriendly?: boolean;
     catsAllowed?: boolean;
+    priceTier?: number;
   }) => {
     const targetVenue = ratingVenue;
     if (!targetVenue || !isSignedIn) return;
@@ -682,6 +683,7 @@ export function EnhancedChatbot({
                     wifiQuality: rating.wifiQuality,
                     hasOutlets: rating.hasOutlets,
                     noiseLevel: rating.noiseLevel,
+                    priceTier: rating.priceTier,
                   }
                 : v,
             ),

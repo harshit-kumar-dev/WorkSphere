@@ -642,6 +642,7 @@ function AppPage() {
     waterBowlsProvided?: boolean;
     dogFriendly?: boolean;
     catsAllowed?: boolean;
+    priceTier?: number;
   }) => {
     if (!ratingDialog.venue) return;
 
@@ -658,6 +659,7 @@ function AppPage() {
               wifiQuality: rating.wifiQuality,
               hasOutlets: rating.hasOutlets,
               noiseLevel: rating.noiseLevel,
+              priceTier: rating.priceTier,
             }
           : m,
       ),
@@ -940,6 +942,7 @@ function AppPage() {
                         wifiSpeed: v.wifiSpeed,
                       },
                       score: v.score,
+                      priceTier: v.priceTier,
                     });
                   }}
 

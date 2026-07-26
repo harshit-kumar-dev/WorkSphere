@@ -31,6 +31,7 @@ export interface MapMarker {
   hasNoMusic?: boolean;
   hasQuietZone?: boolean;
   hasAncHeadsetRental?: boolean;
+  priceTier?: number;
   isClaimed?: boolean;
   ownerId?: string | null;
   hostMessage?: string | null;

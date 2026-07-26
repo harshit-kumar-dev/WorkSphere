@@ -968,6 +968,15 @@ export function VenueDetailDialog({
                 <CategoryIcon className="w-3.5 h-3.5" />
                 {venue.category?.replace("_", " ")}
               </span>
+              {venue.priceTier &&
+                venue.priceTier >= 1 &&
+                venue.priceTier <= 4 && (
+                  <span className="flex items-center gap-0.5 text-[10px] tracking-widest uppercase font-black bg-emerald-600/80 backdrop-blur-md text-white border border-emerald-400/30 px-2.5 py-1 rounded shadow-lg pointer-events-auto">
+                    {Array.from({ length: venue.priceTier }).map((_, i) => (
+                      <CircleDollarSign key={i} className="w-3 h-3" />
+                    ))}
+                  </span>
+                )}
               {currentScore != null && (
                 <span className="text-[10px] tracking-widest uppercase font-black bg-white/20 backdrop-blur-md text-white border border-white/30 px-2.5 py-1 rounded shadow-lg pointer-events-auto">
                   VIBE SCORE: {Math.round(currentScore * 10)}%
@@ -977,7 +986,10 @@ export function VenueDetailDialog({
             <h2 className="text-4xl font-black text-white tracking-tighter leading-none mb-1 text-shadow-lg flex items-center gap-2">
               <span>{venue.name}</span>
               {venue.isClaimed && (
-                <BadgeCheck className="w-6 h-6 text-green-400 shrink-0 pointer-events-auto" title="Verified Host" />
+                <BadgeCheck
+                  className="w-6 h-6 text-green-400 shrink-0 pointer-events-auto"
+                  title="Verified Host"
+                />
               )}
             </h2>
             <div className="flex items-center gap-1.5 text-zinc-300 text-sm font-medium">
@@ -1035,8 +1047,12 @@ export function VenueDetailDialog({
                       <Building2 className="w-5 h-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-zinc-200">Own this business?</p>
-                      <p className="text-xs text-zinc-400">Claim it to update details and post host messages.</p>
+                      <p className="text-sm font-bold text-zinc-200">
+                        Own this business?
+                      </p>
+                      <p className="text-xs text-zinc-400">
+                        Claim it to update details and post host messages.
+                      </p>
                     </div>
                   </div>
                   <a

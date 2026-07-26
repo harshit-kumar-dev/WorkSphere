@@ -510,7 +510,10 @@ export function VenueCard({
             <h3 className="font-semibold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
               <span>{venue.name}</span>
               {venue.isClaimed && (
-                <BadgeCheck className="w-4 h-4 text-green-500 shrink-0" title="Verified Host" />
+                <BadgeCheck
+                  className="w-4 h-4 text-green-500 shrink-0"
+                  title="Verified Host"
+                />
               )}
               {isLoading && (
                 <Loader2 className="w-3 h-3 animate-spin accent-text shrink-0" />
@@ -561,6 +564,13 @@ export function VenueCard({
           {venue.category && (
             <span className="px-2 py-1 text-xs font-medium rounded-full bg-blue-100 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300">
               {venue.category}
+            </span>
+          )}
+          {venue.priceTier && venue.priceTier >= 1 && venue.priceTier <= 4 && (
+            <span className="inline-flex items-center gap-0.5 px-2 py-1 text-xs font-semibold rounded-full bg-emerald-100 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300">
+              {Array.from({ length: venue.priceTier }).map((_, i) => (
+                <CircleDollarSign key={i} className="w-3 h-3" />
+              ))}
             </span>
           )}
           {venue.score && (

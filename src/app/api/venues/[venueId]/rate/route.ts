@@ -58,6 +58,7 @@ export async function POST(
       waterBowlsProvided,
       dogFriendly,
       catsAllowed,
+      priceTier,
     } = validation.data;
     const { venue: venueData } = body; // venue data for creating new venues
 
@@ -131,6 +132,7 @@ export async function POST(
       waterBowlsProvided,
       dogFriendly,
       catsAllowed,
+      priceTier: priceTier || null,
     };
 
     const ratingCreatePayload = {
@@ -159,6 +161,7 @@ export async function POST(
       waterBowlsProvided: waterBowlsProvided || false,
       dogFriendly: dogFriendly || false,
       catsAllowed: catsAllowed || false,
+      priceTier: priceTier || null,
     };
 
     // Helper function to safely upsert rating handling concurrent user review updates
@@ -355,6 +358,24 @@ export async function POST(
             allRatings.length) *
           100;
 
+        // Most common price tier (mode)
+        const priceTierCounts: Record<number, number> = {};
+        allRatings.forEach((r: any) => {
+          if (r.priceTier) {
+            priceTierCounts[r.priceTier] =
+              (priceTierCounts[r.priceTier] || 0) + 1;
+          }
+        });
+        const dominantPriceTier =
+          Object.keys(priceTierCounts).length > 0
+            ? Number(
+                Object.entries(priceTierCounts).reduce(
+                  (a: [string, number], b: [string, number]) =>
+                    b[1] > a[1] ? b : a,
+                )[0],
+              )
+            : null;
+
         await prisma.venue.update({
           where: { id: finalVenueId },
           data: {
@@ -377,6 +398,7 @@ export async function POST(
             dogFriendly: dogFriendlyPercent > 50,
             catsAllowed: catsAllowedPercent > 50,
             crowdsourced: true,
+            ...(dominantPriceTier ? { priceTier: dominantPriceTier } : {}),
           },
         });
 

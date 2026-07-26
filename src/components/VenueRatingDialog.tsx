@@ -1,7 +1,7 @@
 "use client";
 
 import { NoiseMeasurement, NoiseMeter } from "@/components/noise/NoiseMeter";
-import { Star, X } from "lucide-react";
+import { Star, X, CircleDollarSign } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -38,6 +38,7 @@ interface VenueRatingDialogProps {
     waterBowlsProvided?: boolean;
     dogFriendly?: boolean;
     catsAllowed?: boolean;
+    priceTier?: number;
   }) => void;
 }
 
@@ -82,6 +83,7 @@ export function VenueRatingDialog({
   const [waterBowlsProvided, setWaterBowlsProvided] = useState(false);
   const [dogFriendly, setDogFriendly] = useState(false);
   const [catsAllowed, setCatsAllowed] = useState(false);
+  const [priceTier, setPriceTier] = useState<number | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -217,6 +219,7 @@ export function VenueRatingDialog({
         waterBowlsProvided,
         dogFriendly,
         catsAllowed,
+        priceTier: priceTier || undefined,
       });
 
       setWifiQuality(3);
@@ -244,6 +247,7 @@ export function VenueRatingDialog({
       setWaterBowlsProvided(false);
       setDogFriendly(false);
       setCatsAllowed(false);
+      setPriceTier(null);
       onClose();
     } catch (error) {
       console.error("Error submitting rating:", error);
@@ -265,7 +269,10 @@ export function VenueRatingDialog({
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-zinc-200 bg-white/95 px-5 py-4 backdrop-blur dark:border-zinc-700 dark:bg-zinc-900/95">
           <div>
-            <h2 id="venue-rating-title" className="text-xl font-semibold text-zinc-900 dark:text-white">
+            <h2
+              id="venue-rating-title"
+              className="text-xl font-semibold text-zinc-900 dark:text-white"
+            >
               Rate {venueName}
             </h2>
             <p id="venue-rating-description" className="text-xs text-zinc-500">
@@ -754,6 +761,40 @@ export function VenueRatingDialog({
             />
             🐈 Cats Allowed?
           </label>
+
+          <section>
+            <label className="mb-2 block text-sm font-medium">
+              Price Tier (Optional)
+            </label>
+            <p className="mb-2 text-xs text-zinc-500">
+              How would you categorize this venue's pricing?
+            </p>
+            <div className="grid grid-cols-4 gap-2">
+              {[
+                { tier: 1, label: "$", desc: "Budget" },
+                { tier: 2, label: "$$", desc: "Moderate" },
+                { tier: 3, label: "$$$", desc: "Upscale" },
+                { tier: 4, label: "$$$$", desc: "Luxury" },
+              ].map(({ tier, label, desc }) => (
+                <button
+                  key={tier}
+                  type="button"
+                  onClick={() => setPriceTier(priceTier === tier ? null : tier)}
+                  className={`rounded-lg px-3 py-2 font-medium text-center border transition-all ${
+                    priceTier === tier
+                      ? "bg-emerald-600 border-emerald-600 text-white shadow-sm"
+                      : "bg-zinc-50 border-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300 hover:bg-zinc-100"
+                  }`}
+                >
+                  <div className="flex items-center justify-center gap-1">
+                    <CircleDollarSign className="w-3.5 h-3.5" />
+                    <span className="text-xs font-bold">{label}</span>
+                  </div>
+                  <span className="text-[10px] opacity-75">{desc}</span>
+                </button>
+              ))}
+            </div>
+          </section>
 
           <section>
             <label className="mb-2 block text-sm font-medium">

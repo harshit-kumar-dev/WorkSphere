@@ -111,6 +111,7 @@ model Venue {
   menuPhotos          String[]            @default([])
   foodTags            String[]            @default([])
   mealPrice           String?
+  priceTier           Int? // 1=budget, 2=moderate, 3=upscale, 4=luxury
   lunchDealSchedule   String?
   createdAt           DateTime            @default(now())
   updatedAt           DateTime            @updatedAt
@@ -173,6 +174,7 @@ model VenueRating {
   waterBowlsProvided Boolean  @default(false)
   dogFriendly        Boolean  @default(false)
   catsAllowed        Boolean  @default(false)
+  priceTier          Int? // 1=budget, 2=moderate, 3=upscale, 4=luxury
 
   @@unique([userId, venueId])
   @@index([venueId])
